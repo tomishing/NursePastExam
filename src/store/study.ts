@@ -101,6 +101,11 @@ export const useStudyStore = create<StudyState>()(
       name: "nurse-past-exam:study", // per-device convenience only: the last chosen filter
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ filter: state.filter }),
+      // Filters saved by older versions lack newer fields (such as lesson), so fill them with defaults.
+      merge: (persisted, current) => {
+        const saved = (persisted as { filter?: Partial<CardFilter> } | undefined)?.filter;
+        return { ...current, filter: { ...ALL_CARDS, ...saved } };
+      },
     },
   ),
 );

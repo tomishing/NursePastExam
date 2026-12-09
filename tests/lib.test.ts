@@ -79,6 +79,25 @@ describe("filterCards", () => {
     expect(ids({ ...ALL_CARDS, yearFrom: 2012, yearTo: 2018 })).toEqual(["b"]);
   });
 
+  it("filters by lesson keywords in the question or choices of 疫学 cards, ignoring width and case", () => {
+    const lessonCards = [
+      makeCard({ id: "s", category: "疫学", question: "スクリーニング検査について正しいのはどれか。" }),
+      makeCard({ id: "r", category: "疫学", question: "正しいのはどれか。", choices: ["ＲＯＣ曲線", "回帰直線"] }),
+      makeCard({ id: "o", category: "疫学", question: "オッズ比を求めよ。", explanation: "感度とは…" }),
+      makeCard({ id: "x", category: "公衆衛生", question: "がん検診のスクリーニングについて正しいのはどれか。" }),
+    ];
+    const lessonIds = (lesson: string) => filterCards(lessonCards, { ...ALL_CARDS, lesson }).map((c) => c.id);
+    expect(lessonIds("疫学10")).toEqual(["s", "r"]); // not the explanation, and only 分野 疫学
+    expect(lessonIds("疫学7")).toEqual(["o"]);
+    expect(lessonIds("unknown")).toEqual([]);
+  });
+
+  it("includes cards assigned to a lesson by ID even without a keyword", () => {
+    const assigned = makeCard({ id: "ph-97-AM-51", category: "疫学", question: "質問紙調査で適切なのはどれか。" });
+    expect(filterCards([assigned], { ...ALL_CARDS, lesson: "疫学10" })).toEqual([assigned]);
+    expect(filterCards([assigned], { ...ALL_CARDS, lesson: "疫学7" })).toEqual([]);
+  });
+
   it("lists the categories and years of the chosen deck", () => {
     expect(filterOptions(cards, "ph")).toEqual({ categories: ["疫学", "保健統計"], years: [2015, 2020] });
   });

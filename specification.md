@@ -46,7 +46,7 @@ Counts are as of 2026-11-06 and change when the notes change.
 
 ## 3. Study flow
 
-1. On Home, choose a deck and optional filters: category and year range.
+1. On Home, choose a deck and optional filters: category, year range and course lesson (授業回 疫学2–疫学12, limited to 分野 疫学 and matched by the lesson's terms in the question or choices, plus question IDs assigned by hand; see `src/lib/lessons.ts`).
 2. Home shows counts of new, learning and due cards for that selection.
 3. Start a session. The card front appears.
 4. Press **答えを見る** or the Space key. The back appears.

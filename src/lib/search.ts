@@ -1,7 +1,7 @@
 import type { Card } from "../types/card.ts";
 
 /** Normalises full-width/half-width forms and case, so "ＷＨＯ" matches "who" and "｜" becomes "|". */
-function normalise(text: string): string {
+export function normalise(text: string): string {
   return text.normalize("NFKC").toLowerCase();
 }
 

@@ -50,7 +50,7 @@ export default function Browse() {
   }, [content.cards, filter, status, query, progress]);
 
   const filtered =
-    filter.deck !== "all" || filter.category !== "all" || filter.yearFrom !== null || filter.yearTo !== null || status !== "all";
+    filter.deck !== "all" || filter.category !== "all" || filter.yearFrom !== null || filter.yearTo !== null || filter.lesson !== "all" || status !== "all";
   const card = openId ? content.cards.find((c) => c.id === openId) : undefined;
   const index = card ? results.indexOf(card) : -1; // -1 when the card no longer matches the filters
   const cardState = card && progress ? cardStatus(progress.get(card.id)) : undefined;

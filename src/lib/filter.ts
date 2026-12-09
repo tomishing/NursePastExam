@@ -1,13 +1,15 @@
 import type { Card, Deck } from "../types/card.ts";
+import { matchesLesson } from "./lessons.ts";
 
 export type CardFilter = {
   deck: Deck | "all";
   category: string | "all";
   yearFrom: number | null;
   yearTo: number | null;
+  lesson: string | "all"; // a lesson ID from LESSONS
 };
 
-export const ALL_CARDS: CardFilter = { deck: "all", category: "all", yearFrom: null, yearTo: null };
+export const ALL_CARDS: CardFilter = { deck: "all", category: "all", yearFrom: null, yearTo: null, lesson: "all" };
 
 export function filterCards(cards: Card[], filter: CardFilter): Card[] {
   return cards.filter(
@@ -15,7 +17,8 @@ export function filterCards(cards: Card[], filter: CardFilter): Card[] {
       (filter.deck === "all" || card.deck === filter.deck) &&
       (filter.category === "all" || card.category === filter.category) &&
       (filter.yearFrom === null || card.year >= filter.yearFrom) &&
-      (filter.yearTo === null || card.year <= filter.yearTo),
+      (filter.yearTo === null || card.year <= filter.yearTo) &&
+      (filter.lesson === "all" || matchesLesson(card, filter.lesson)),
   );
 }
 

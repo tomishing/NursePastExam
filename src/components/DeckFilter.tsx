@@ -1,5 +1,6 @@
 import { DECK_LABELS } from "../lib/card.ts";
 import { filterOptions, type CardFilter } from "../lib/filter.ts";
+import { LESSONS } from "../lib/lessons.ts";
 import type { Card, Deck } from "../types/card.ts";
 
 type Props = {
@@ -38,6 +39,17 @@ export default function DeckFilter({ cards, value, onChange }: Props) {
           {categories.map((category) => (
             <option key={category} value={category}>
               {category}
+            </option>
+          ))}
+        </select>
+      </label>
+      <label className="block">
+        <span className="field-label">授業回</span>
+        <select className="field" value={value.lesson} onChange={(e) => onChange({ ...value, lesson: e.target.value })}>
+          <option value="all">すべて</option>
+          {LESSONS.map((lesson) => (
+            <option key={lesson.id} value={lesson.id}>
+              {lesson.id}：{lesson.title}
             </option>
           ))}
         </select>
