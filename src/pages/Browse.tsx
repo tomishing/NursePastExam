@@ -144,13 +144,17 @@ export default function Browse() {
               type="search"
               value={query}
               onChange={(e) => changeFilters(() => setQuery(e.target.value))}
-              placeholder="キーワードや問題ID（例：結核、ph-98-PM-38）"
+              placeholder="キーワードや問題ID（例：結核 OR 麻疹）"
+              aria-describedby="search-hint"
               className="field min-h-12 rounded-2xl pl-11"
               autoCapitalize="off"
               autoCorrect="off"
               spellCheck={false}
             />
           </label>
+          <p id="search-hint" className="-mt-2 px-1 text-xs text-ink-3">
+            スペースまたは AND：すべて含む　OR または |：いずれかを含む　( )：まとめる
+          </p>
 
           <details className="card group p-4">
             <summary className="flex min-h-8 cursor-pointer list-none items-center justify-between font-bold">

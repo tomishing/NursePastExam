@@ -98,4 +98,25 @@ describe("matchesSearch", () => {
     expect(matchesSearch(card, "UNICEF 結核")).toBe(true);
     expect(matchesSearch(card, "UNICEF 麻疹")).toBe(false);
   });
+
+  it("supports AND, OR (or |) and parentheses, with AND binding tighter than OR", () => {
+    expect(matchesSearch(card, "UNICEF AND 結核")).toBe(true);
+    expect(matchesSearch(card, "UNICEF and 麻疹")).toBe(false);
+    expect(matchesSearch(card, "麻疹 OR 結核")).toBe(true);
+    expect(matchesSearch(card, "麻疹 or 風疹")).toBe(false);
+    expect(matchesSearch(card, "麻疹|結核")).toBe(true);
+    expect(matchesSearch(card, "麻疹 ｜ 結核")).toBe(true);
+    expect(matchesSearch(card, "麻疹 結核 OR WHO")).toBe(true); // (麻疹 AND 結核) OR WHO
+    expect(matchesSearch(card, "麻疹 (結核 OR WHO)")).toBe(false);
+    expect(matchesSearch(card, "UNICEF （麻疹 OR 結核）")).toBe(true);
+  });
+
+  it("ignores dangling operators and unbalanced parentheses while typing", () => {
+    expect(matchesSearch(card, "結核 OR")).toBe(true);
+    expect(matchesSearch(card, "OR 結核")).toBe(true);
+    expect(matchesSearch(card, "麻疹 AND")).toBe(false);
+    expect(matchesSearch(card, "(結核 OR 麻疹")).toBe(true);
+    expect(matchesSearch(card, "結核)")).toBe(true);
+    expect(matchesSearch(card, "OR")).toBe(true);
+  });
 });
