@@ -153,7 +153,7 @@ export default function Browse() {
             />
           </label>
           <p id="search-hint" className="-mt-2 px-1 text-xs text-ink-3">
-            スペースまたは AND：すべて含む　OR または |：いずれかを含む　( )：まとめる
+            スペースまたは AND：すべて含む　OR または |：いずれかを含む　-語：含まない　( )：まとめる
           </p>
 
           <details className="card group p-4">

@@ -5,13 +5,17 @@ function normalise(text: string): string {
   return text.normalize("NFKC").toLowerCase();
 }
 
-type Node = { kind: "term"; text: string } | { kind: "and" | "or"; children: Node[] };
+type Node =
+  | { kind: "term"; text: string }
+  | { kind: "not"; child: Node }
+  | { kind: "and" | "or"; children: Node[] };
 
 const OR = new Set(["or", "|"]);
 const AND = new Set(["and", "&"]);
 
 /**
- * Parses a search query. Spaces and AND mean "all of", OR (or |) means "any of", and parentheses group.
+ * Parses a search query. Spaces and AND mean "all of", OR (or |) means "any of", a leading "-" excludes
+ * a word or a parenthesised group, and parentheses group. A "-" inside a word (as in card IDs) is literal.
  * AND binds tighter than OR, so "A B OR C" is "(A and B) or C". The parser is forgiving: dangling
  * operators and unbalanced parentheses are ignored so a half-typed query still filters sensibly.
  * Returns null for an empty query.
@@ -42,14 +46,28 @@ export function parseSearch(query: string): Node | null {
       pos++;
       if (AND.has(token)) continue;
       if (token === "(") {
-        const group = parseOr();
-        if (peek() === ")") pos++;
+        const group = parseGroup();
         if (group) parts.push(group);
+      } else if (token === "-") {
+        // "-(...)" excludes a group; a lone "-" (still being typed) is ignored.
+        if (peek() !== "(") continue;
+        pos++;
+        const group = parseGroup();
+        if (group) parts.push({ kind: "not", child: group });
+      } else if (token.startsWith("-")) {
+        parts.push({ kind: "not", child: { kind: "term", text: token.slice(1) } });
       } else {
         parts.push({ kind: "term", text: token });
       }
     }
     return combine("and", parts);
+  }
+
+  /** Parses the inside of a group whose "(" has been consumed, and its ")" if present. */
+  function parseGroup(): Node | null {
+    const group = parseOr();
+    if (peek() === ")") pos++;
+    return group;
   }
 
   const top: Node[] = [];
@@ -63,6 +81,7 @@ export function parseSearch(query: string): Node | null {
 
 function evaluate(node: Node, haystack: string): boolean {
   if (node.kind === "term") return haystack.includes(node.text);
+  if (node.kind === "not") return !evaluate(node.child, haystack);
   return node.kind === "and"
     ? node.children.every((child) => evaluate(child, haystack))
     : node.children.some((child) => evaluate(child, haystack));

@@ -111,6 +111,19 @@ describe("matchesSearch", () => {
     expect(matchesSearch(card, "UNICEF （麻疹 OR 結核）")).toBe(true);
   });
 
+  it("excludes words and groups with a leading -, but keeps - inside words literal", () => {
+    expect(matchesSearch(card, "-麻疹")).toBe(true);
+    expect(matchesSearch(card, "-結核")).toBe(false);
+    expect(matchesSearch(card, "UNICEF -麻疹")).toBe(true);
+    expect(matchesSearch(card, "UNICEF -ｗｈｏ")).toBe(false);
+    expect(matchesSearch(card, "UNICEF －WHO")).toBe(false); // full-width minus
+    expect(matchesSearch(card, "-麻疹 OR -結核")).toBe(true);
+    expect(matchesSearch(card, "-(麻疹 OR 結核)")).toBe(false);
+    expect(matchesSearch(card, "-(麻疹 OR 風疹)")).toBe(true);
+    expect(matchesSearch(card, "ph-102-am-20")).toBe(true);
+    expect(matchesSearch(card, "結核 -")).toBe(true);
+  });
+
   it("ignores dangling operators and unbalanced parentheses while typing", () => {
     expect(matchesSearch(card, "結核 OR")).toBe(true);
     expect(matchesSearch(card, "OR 結核")).toBe(true);
