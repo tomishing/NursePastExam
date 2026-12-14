@@ -27,6 +27,8 @@ npm run dev        # development server at http://localhost:5173
 npm run build && npx vite preview --host   # the production build, with offline support
 ```
 
+**With Docker.** `docker compose up -d --build` runs the import and the build inside the image and serves `dist/` with nginx at http://localhost:8080. Rebuild after editing `content/`. As with the preview server, a phone needs HTTPS in front of it (for example `tailscale serve 8080`) before it can install the app.
+
 Progress is stored only in the browser. Export it regularly from 設定 → バックアップ.
 
 **On a phone.** `npx vite preview --host` prints a network address that a phone on the same Wi-Fi can open. Studying works there, but browsers only enable the service worker (offline use and installing to the home screen) on `https://` or `localhost`. To install the app on a phone, serve the build over HTTPS, for example with `tailscale serve` or another tunnel that provides a certificate. Then use "ホーム画面に追加" in Safari (iOS) or "アプリをインストール" in Chrome (Android).

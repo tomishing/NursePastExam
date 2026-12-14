@@ -34,7 +34,7 @@ Version 1 is for one user (the owner), with no accounts and no server-side data.
 - **Vitest** for unit tests, **Playwright** for the main review flow
 - **Node + TypeScript script** for the import (`scripts/import-notes.ts`)
 
-No backend, database or Docker in version 1. The output is a static site, and it is a PWA from the start. It is installed on iOS and Android from the browser. There are no native apps or store releases.
+No backend or database in version 1. The output is a static site, and it is a PWA from the start. It is installed on iOS and Android from the browser. There are no native apps or store releases. Docker is used only to build and serve that static site (`Dockerfile`, nginx); the container must not add a server-side API or data.
 
 ## Project structure
 
@@ -74,6 +74,7 @@ Set these up in Phase 1:
 - `npm test`: unit tests
 - `npm run test:e2e`: Playwright, run against the production build (`build` + `vite preview` on port 4173) so the service worker is real
 - `npm run build`: static build, including the service worker that precaches the app, `cards.json` and every image
+- `docker compose up -d --build`: build the image (import + build) and serve `dist/` with nginx on port 8080
 - `npx pwa-assets-generator`: regenerate the icons in `public/` from `public/favicon.svg` (only when the icon changes)
 
 ## Rules

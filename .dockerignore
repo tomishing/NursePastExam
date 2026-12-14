@@ -1,0 +1,15 @@
+node_modules
+dist
+dev-dist
+public/data
+public/images
+test-results
+playwright-report
+blob-report
+coverage
+*.tsbuildinfo
+.git
+.env
+.env.*
+!.env.example
+.claude
