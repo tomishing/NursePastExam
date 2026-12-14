@@ -37,6 +37,7 @@ export default function Home() {
 
   return (
     <section>
+      <p className="mb-3 text-sm font-bold leading-snug text-ink-2">IPNU 国試過去問ドリル (看護師・保健師) 2010-2026</p>
       <PageHeader title="ホーム" subtitle={today()} />
       <LoadStatus content={content.status} study={status} error={content.error ?? error} />
 

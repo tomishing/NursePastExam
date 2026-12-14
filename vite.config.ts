@@ -12,7 +12,7 @@ export default defineConfig({
       // A new version waits until the user taps 更新 (UpdatePrompt), so it never reloads mid-review.
       registerType: "prompt",
       manifest: {
-        name: "看護・保健師 国試過去問",
+        name: "IPNU 国試過去問ドリル (看護師・保健師) 2010-2026",
         short_name: "国試過去問",
         description: "看護師・保健師国家試験の疫学・公衆衛生分野の過去問を間隔反復で学習します。",
         lang: "ja",
